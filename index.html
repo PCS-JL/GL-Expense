@@ -1,0 +1,772 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GL Expense Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+        }
+        /* Project Information Section */
+        .project-info {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        .project-info h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+        }
+        .project-info h2::before {
+            content: "📋";
+            margin-right: 10px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .info-label {
+            font-weight: 600;
+            color: #555;
+            min-width: 160px;
+        }
+        .info-value {
+            color: #1e3c72;
+            font-weight: 500;
+        }
+        /* Total Expenses Card */
+        .total-card {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(17, 153, 142, 0.3);
+            color: white;
+        }
+        .total-card h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            opacity: 0.95;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .total-amount {
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        /* Filter Section */
+        .filter-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .filter-section h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .filter-group label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .filter-group select {
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-group select:hover {
+            border-color: #667eea;
+        }
+        .filter-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .clear-filters {
+            padding: 10px 20px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 24px;
+        }
+        .clear-filters:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+        }
+        /* Table Section */
+        .table-section {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .table-header {
+            background: #1e3c72;
+            color: white;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 2000px;
+        }
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        th {
+            background: #2a5298;
+            color: white;
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            white-space: nowrap;
+        }
+        th:last-child {
+            border-right: none;
+        }
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            color: #333;
+        }
+        tr:hover {
+            background: #f8f9fa;
+        }
+        tbody tr:nth-child(even) {
+            background: #fafbfc;
+        }
+        tbody tr:nth-child(even):hover {
+            background: #f1f3f5;
+        }
+        .amount {
+            text-align: right;
+            font-weight: 600;
+            color: #11998e;
+        }
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 16px;
+        }
+        .record-count {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-top: 2px solid #ddd;
+            font-weight: 600;
+            color: #555;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content {
+                padding: 15px;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+            .total-amount {
+                font-size: 36px;
+            }
+            .filters {
+                grid-template-columns: 1fr;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Scrollbar Styling */
+        .table-wrapper::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        .table-wrapper::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .table-wrapper::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 5px;
+        }
+        .table-wrapper::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>GL Expense Report</h1>
+            <p>General Ledger Expense Details</p>
+        </div>
+        <div class="content">
+            <!-- Section 1: Project Information -->
+            <div class="project-info">
+                <h2>Project Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Project No:</span>
+                        <span class="info-value">XXX/25001</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Project Name:</span>
+                        <span class="info-value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Account Code From:</span>
+                        <span class="info-value">54001100</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Account Code To:</span>
+                        <span class="info-value">54001900</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Section 2: Total Expenses Card -->
+            <div class="total-card">
+                <h2>Total Expenses</h2>
+                <div class="total-amount" id="totalAmount">$515,193.98</div>
+            </div>
+            <!-- Section 3: Filter Section -->
+            <div class="filter-section">
+                <h3>🔍 Filters</h3>
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="periodFilter">Accounting Period</label>
+                        <select id="periodFilter">
+                            <option value="">All Periods</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="analysisFilter">Analysis Code</label>
+                        <select id="analysisFilter">
+                            <option value="">All Analysis Codes</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="accountFilter">Account Code</label>
+                        <select id="accountFilter">
+                            <option value="">All Account Codes</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="journalFilter">Journal Type</label>
+                        <select id="journalFilter">
+                            <option value="">All Journal Types</option>
+                        </select>
+                    </div>
+                    <button class="clear-filters" onclick="clearFilters()">Clear All Filters</button>
+                </div>
+            </div>
+            <!-- Section 3: Data Table -->
+            <div class="table-section">
+                <div class="table-header">
+                    Expense Details
+                </div>
+                <div class="table-wrapper">
+                    <table id="expenseTable">
+                        <thead>
+                            <tr>
+                                <th>Accounting Period</th>
+                                <th>Account Code</th>
+                                <th>Description</th>
+                                <th>Analysis Code</th>
+                                <th>Name</th>
+                                <th>Base Amount</th>
+                                <th>Transaction Amount</th>
+                                <th>Transaction Currency Code</th>
+                                <th>Base 2/Reporting Amount</th>
+                                <th>Journal Number</th>
+                                <th>Transaction Reference</th>
+                                <th>Description</th>
+                                <th>Profit / Cost Center Analysis Code</th>
+                                <th>Ship / CAPEQ code Analysis Code</th>
+                                <th>PO. No./ Inv. No. Analysis Code</th>
+                                <th>Reference Job Number Analysis Code</th>
+                                <th>Journal Type</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="record-count" id="recordCount">
+                    Total Records: 0
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Data
+        const expenseData = [
+            {
+                period: "2023/009",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416010",
+                name: "Project Management",
+                baseAmount: 2850.00,
+                transactionAmount: 2850.00,
+                currencyCode: "THB",
+                reportingAmount: 83.60,
+                journalNumber: "183527",
+                transactionRef: "Revert WIP to XXX/25001",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "#",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/010",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416010",
+                name: "Project Management",
+                baseAmount: 43176.96,
+                transactionAmount: 1200.00,
+                currencyCode: "USDS",
+                reportingAmount: 1200.00,
+                journalNumber: "185909",
+                transactionRef: "Revert WIP XXX/25001",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "0238101",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/009",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416002",
+                name: "Duty Stamp",
+                baseAmount: 5,
+                transactionAmount: 5,
+                currencyCode: "THB",
+                reportingAmount: 0.14,
+                journalNumber: "183545",
+                transactionRef: "Expense Claim",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "#",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/009",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416002",
+                name: "Duty Stamp",
+                baseAmount: 5,
+                transactionAmount: 5,
+                currencyCode: "THB",
+                reportingAmount: 0.14,
+                journalNumber: "183545",
+                transactionRef: "Expense Claim",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "#",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/009",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416003",
+                name: "Other expenses",
+                baseAmount: 250,
+                transactionAmount: 250,
+                currencyCode: "THB",
+                reportingAmount: 6.94,
+                journalNumber: "183490",
+                transactionRef: "Expense Claim",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "#",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/009",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416003",
+                name: "Other expenses",
+                baseAmount: 2200,
+                transactionAmount: 2200,
+                currencyCode: "THB",
+                reportingAmount: 61.11,
+                journalNumber: "183490",
+                transactionRef: "Expense Claim",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "#",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/009",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416010",
+                name: "Project Management",
+                baseAmount: 135603.38,
+                transactionAmount: 3750,
+                currencyCode: "USDS",
+                reportingAmount: 3750,
+                journalNumber: "183527",
+                transactionRef: "Revert WIP to CHE/23009",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "0236264",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/009",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416010",
+                name: "Project Management",
+                baseAmount: 200000,
+                transactionAmount: 200000,
+                currencyCode: "THB",
+                reportingAmount: 6442.43,
+                journalNumber: "183527",
+                transactionRef: "Revert WIP to CHE/23009",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "#",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/010",
+                accountCode: "54001400",
+                description: "Consumables (Owned cost)",
+                analysisCode: "5414002",
+                name: "Materials & Consumables",
+                baseAmount: 104000,
+                transactionAmount: 104000,
+                currencyCode: "THB",
+                reportingAmount: 2856.04,
+                journalNumber: "185909",
+                transactionRef: "Revert WIP CHE/23009",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "0237800",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/010",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416010",
+                name: "Project Management",
+                baseAmount: 20690,
+                transactionAmount: 20690,
+                currencyCode: "THB",
+                reportingAmount: 582.93,
+                journalNumber: "185432",
+                transactionRef: "Expense Claim",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "#",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/010",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416010",
+                name: "Project Management",
+                baseAmount: 100,
+                transactionAmount: 100,
+                currencyCode: "THB",
+                reportingAmount: 2.82,
+                journalNumber: "185432",
+                transactionRef: "Expense Claim",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "#",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/010",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416010",
+                name: "Project Management",
+                baseAmount: 1176.64,
+                transactionAmount: 1176.64,
+                currencyCode: "THB",
+                reportingAmount: 33.15,
+                journalNumber: "185434",
+                transactionRef: "Expense Claim",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "#",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            },
+            {
+                period: "2023/010",
+                accountCode: "54001600",
+                description: "Other Project cost",
+                analysisCode: "5416010",
+                name: "Project Management",
+                baseAmount: 6136,
+                transactionAmount: 6136,
+                currencyCode: "THB",
+                reportingAmount: 172.59,
+                journalNumber: "185431",
+                transactionRef: "Expense Claim",
+                description2: "XXXX",
+                profitCenter: "CENTER",
+                shipCode: "DECOM",
+                poNumber: "#",
+                refJobNumber: "XXX/25001",
+                journalType: ""
+            }
+        ];
+        let filteredData = [...expenseData];
+        // Initialize
+        function init() {
+            populateFilters();
+            renderTable(filteredData);
+            updateTotalAmount(filteredData);
+        }
+        // Populate filter options
+        function populateFilters() {
+            const periods = [...new Set(expenseData.map(d => d.period))].sort();
+            const analysisCodes = [...new Set(expenseData.map(d => d.analysisCode))].sort();
+            const accountCodes = [...new Set(expenseData.map(d => d.accountCode))].sort();
+            const journalTypes = [...new Set(expenseData.map(d => d.journalType))].filter(j => j !== "");
+            populateSelect('periodFilter', periods);
+            populateSelect('analysisFilter', analysisCodes);
+            populateSelect('accountFilter', accountCodes);
+            populateSelect('journalFilter', journalTypes.length > 0 ? journalTypes : ['-']);
+        }
+        function populateSelect(id, options) {
+            const select = document.getElementById(id);
+            const currentValue = select.value;
+            options.forEach(option => {
+                const opt = document.createElement('option');
+                opt.value = option;
+                opt.textContent = option;
+                select.appendChild(opt);
+            });
+            select.value = currentValue;
+        }
+        // Format currency
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(amount);
+        }
+        // Render table
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            if (data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="17" class="no-data">No records found matching the selected filters.</td></tr>';
+                document.getElementById('recordCount').textContent = 'Total Records: 0';
+                return;
+            }
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${row.period}</td>
+                    <td>${row.accountCode}</td>
+                    <td>${row.description}</td>
+                    <td>${row.analysisCode}</td>
+                    <td>${row.name}</td>
+                    <td class="amount">${formatCurrency(row.baseAmount)}</td>
+                    <td class="amount">${formatCurrency(row.transactionAmount)}</td>
+                    <td>${row.currencyCode}</td>
+                    <td class="amount">${formatCurrency(row.reportingAmount)}</td>
+                    <td>${row.journalNumber}</td>
+                    <td>${row.transactionRef}</td>
+                    <td>${row.description2}</td>
+                    <td>${row.profitCenter}</td>
+                    <td>${row.shipCode}</td>
+                    <td>${row.poNumber}</td>
+                    <td>${row.refJobNumber}</td>
+                    <td>${row.journalType}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+            document.getElementById('recordCount').textContent = `Total Records: ${data.length}`;
+        }
+        // Update total amount
+        function updateTotalAmount(data) {
+            const total = data.reduce((sum, row) => sum + row.baseAmount, 0);
+            document.getElementById('totalAmount').textContent = '$' + formatCurrency(total);
+        }
+        // Apply filters
+        function applyFilters() {
+            const periodFilter = document.getElementById('periodFilter').value;
+            const analysisFilter = document.getElementById('analysisFilter').value;
+            const accountFilter = document.getElementById('accountFilter').value;
+            const journalFilter = document.getElementById('journalFilter').value;
+            filteredData = expenseData.filter(row => {
+                return (
+                    (periodFilter === '' || row.period === periodFilter) &&
+                    (analysisFilter === '' || row.analysisCode === analysisFilter) &&
+                    (accountFilter === '' || row.accountCode === accountFilter) &&
+                    (journalFilter === '' || row.journalType === journalFilter)
+                );
+            });
+            renderTable(filteredData);
+            updateTotalAmount(filteredData);
+        }
+        // Clear filters
+        function clearFilters() {
+            document.getElementById('periodFilter').value = '';
+            document.getElementById('analysisFilter').value = '';
+            document.getElementById('accountFilter').value = '';
+            document.getElementById('journalFilter').value = '';
+            filteredData = [...expenseData];
+            renderTable(filteredData);
+            updateTotalAmount(filteredData);
+        }
+        // Event listeners
+        document.getElementById('periodFilter').addEventListener('change', applyFilters);
+        document.getElementById('analysisFilter').addEventListener('change', applyFilters);
+        document.getElementById('accountFilter').addEventListener('change', applyFilters);
+        document.getElementById('journalFilter').addEventListener('change', applyFilters);
+        // Debounced resize handler
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(function() {
+                // Handle responsive adjustments if needed
+            }, 250);
+        });
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
